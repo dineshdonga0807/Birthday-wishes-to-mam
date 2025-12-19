@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Teacher 🎉</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle, #000, #020024);
+    overflow: hidden;
+    color: white;
+}
+
+.screen {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+}
+
+/* Button */
+.btn {
+    padding: 14px 28px;
+    background: linear-gradient(45deg, #ff4ecd, #6a5cff);
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 20px #ff4ecd;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(6); opacity: 0; }
+}
+
+/* Cake */
+.cake {
+    width: 160px;
+    height: 110px;
+    background: linear-gradient(#ff00cc, #3333ff);
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 0 30px violet;
+}
+
+.layer {
+    position: absolute;
+    width: 100%;
+    height: 35px;
+    background: rgba(255,255,255,0.2);
+}
+
+.layer:nth-child(1) { top: 35px; }
+.layer:nth-child(2) { top: 70px; }
+
+.candle {
+    width: 10px;
+    height: 35px;
+    background: white;
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.flame {
+    width: 14px;
+    height: 14px;
+    background: orange;
+    border-radius: 50%;
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.5s infinite;
+}
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.3); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 25px;
+    border-radius: 18px;
+    max-width: 320px;
+    box-shadow: 0 0 30px hotpink;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    h1 { font-size: 24px; }
+    .btn { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- Screen 1 -->
+<div class="screen active" id="screen1">
+    <h1>🎆 Happy Birthday Respected Teacher 🎆</h1>
+    <p>You light our path with knowledge 🌟</p>
+    <button class="btn" onclick="startCelebration()">Celebrate 🎉</button>
+    <div class="firework" style="top:20%;left:30%"></div>
+    <div class="firework" style="top:50%;left:70%"></div>
+</div>
+
+<!-- Screen 2 -->
+<div class="screen" id="screen2" style="background:linear-gradient(120deg,#00f2fe,#4facfe)">
+    <h1>🎁 A Small Surprise for You 🎁</h1>
+    <button class="btn" onclick="nextScreen(3)">See Cake 🎂</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="screen" id="screen3">
+    <h1>✨ Magical Cake Time ✨</h1>
+    <div class="cake">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+    </div>
+    <button class="btn" onclick="nextScreen(4)">Birthday Message 💌</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="screen" id="screen4">
+    <div class="card">
+        <h2>🌸 Happy Birthday 🌸</h2>
+        <p>
+            Dear Teacher,<br><br>
+            Thank you for guiding us with patience,  
+            wisdom and kindness 🙏  
+            May your life be filled with  
+            good health, happiness and success 🌟
+        </p>
+        <h3 style="margin-top:15px;">With Respect 💐</h3>
+    </div>
+</div>
+
+<script>
+function nextScreen(num) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + num).classList.add('active');
+}
+
+function startCelebration() {
+    document.getElementById("bgMusic").play();
+    nextScreen(2);
+}
+</script>
+
+</body>
+</html>
