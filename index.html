@@ -3,197 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Teacher 🎉</title>
+
+<title>Happy Birthday Ishu 🎉</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', sans-serif;
+    font-family: "Segoe UI", sans-serif;
 }
 
 body {
-    height: 100vh;
-    background: radial-gradient(circle, #000, #020024);
+    min-height: 100vh;
     overflow: hidden;
     color: white;
+    background:
+        radial-gradient(circle at top, #32105c, #090018 55%, #000);
 }
 
+/* ---------- COMMON SCREEN ---------- */
+
 .screen {
-    width: 100%;
-    height: 100vh;
+    position: absolute;
+    inset: 0;
     display: none;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
 }
 
-.active {
+.screen.active {
     display: flex;
+    animation: fadeIn 1s ease;
 }
 
-/* Button */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ---------- TEXT ---------- */
+
+h1 {
+    font-size: clamp(30px, 7vw, 60px);
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #fff, #ffb7f5, #fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glowText 2s infinite alternate;
+}
+
+@keyframes glowText {
+    from {
+        filter: drop-shadow(0 0 5px #ff69d9);
+    }
+    to {
+        filter: drop-shadow(0 0 20px #ff69d9);
+    }
+}
+
+.subtitle {
+    font-size: clamp(16px, 4vw, 22px);
+    opacity: 0.9;
+}
+
+/* ---------- BUTTON ---------- */
+
 .btn {
-    padding: 14px 28px;
-    background: linear-gradient(45deg, #ff4ecd, #6a5cff);
+    margin-top: 30px;
+    padding: 14px 30px;
     border: none;
-    border-radius: 30px;
-    font-size: 16px;
+    border-radius: 50px;
     color: white;
+    font-size: 17px;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 25px;
-    box-shadow: 0 0 20px #ff4ecd;
+
+    background: linear-gradient(45deg, #ff3cac, #784ba0, #2b86c5);
+
+    box-shadow:
+        0 0 15px rgba(255, 60, 172, 0.6),
+        0 0 30px rgba(120, 75, 160, 0.4);
+
+    transition: 0.3s;
 }
 
 .btn:hover {
     transform: scale(1.08);
 }
 
-/* Fireworks */
-.firework {
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+
+.heart {
     position: absolute;
-    width: 6px;
-    height: 6px;
-    background: gold;
-    border-radius: 50%;
-    animation: explode 1.5s infinite;
+    font-size: 22px;
+    animation: floatHeart 7s linear infinite;
+    opacity: 0;
 }
 
-@keyframes explode {
-    0% { transform: scale(1); opacity: 1; }
-    100% { transform: scale(6); opacity: 0; }
+@keyframes floatHeart {
+    0% {
+        transform: translateY(110vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-20vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
-/* Cake */
+/* ---------- SCREEN 1 ---------- */
+
+#screen1 {
+    background:
+        radial-gradient(circle at center, #35145f 0%, #0b0018 70%);
+}
+
+.name {
+    color: #ff8ee8;
+}
+
+/* ---------- SCREEN 2 ---------- */
+
+#screen2 {
+    background:
+        linear-gradient(135deg, #16002d, #32105c, #081d42);
+}
+
+.surprise {
+    width: min(500px, 90%);
+    padding: 35px 25px;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 40px rgba(255, 75, 200, 0.25);
+}
+
+.surprise-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ---------- SCREEN 3 ---------- */
+
+#screen3 {
+    background:
+        radial-gradient(circle at center, #2b0b52, #05000d);
+}
+
 .cake {
-    width: 160px;
-    height: 110px;
-    background: linear-gradient(#ff00cc, #3333ff);
-    border-radius: 15px;
     position: relative;
-    box-shadow: 0 0 30px violet;
+    width: 210px;
+    height: 130px;
+    margin-top: 50px;
+
+    background: linear-gradient(
+        to bottom,
+        #ff8bd8,
+        #c84bca
+    );
+
+    border-radius: 18px 18px 12px 12px;
+
+    box-shadow:
+        0 0 25px #ff4ecb,
+        0 15px 40px rgba(0,0,0,0.5);
 }
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -25px;
+    left: 0;
+
+    width: 100%;
+    height: 35px;
+
+    background: #fff1fa;
+    border-radius: 20px 20px 10px 10px;
+}
+
+.cake::after {
+    content: "♥  ♥  ♥";
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    font-size: 20px;
+    letter-spacing: 12px;
+}
+
+/* Cake layers */
 
 .layer {
     position: absolute;
+    left: 0;
     width: 100%;
-    height: 35px;
-    background: rgba(255,255,255,0.2);
+    height: 5px;
+    background: rgba(255,255,255,0.35);
 }
 
-.layer:nth-child(1) { top: 35px; }
-.layer:nth-child(2) { top: 70px; }
+.layer.one {
+    top: 43px;
+}
+
+.layer.two {
+    top: 83px;
+}
+
+/* Candle */
 
 .candle {
-    width: 10px;
-    height: 35px;
-    background: white;
     position: absolute;
-    top: -35px;
+    top: -75px;
     left: 50%;
+
+    width: 14px;
+    height: 55px;
+
     transform: translateX(-50%);
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #fff,
+            #fff 8px,
+            #ff6ec7 8px,
+            #ff6ec7 16px
+        );
+
+    border-radius: 5px;
 }
+
+/* Flame */
 
 .flame {
-    width: 14px;
-    height: 14px;
-    background: orange;
-    border-radius: 50%;
     position: absolute;
-    top: -14px;
+    top: -27px;
     left: 50%;
+
+    width: 20px;
+    height: 28px;
+
     transform: translateX(-50%);
-    animation: flicker 0.5s infinite;
+
+    background: #ffd166;
+
+    border-radius: 50% 50% 50% 0;
+
+    rotate: -45deg;
+
+    box-shadow:
+        0 0 10px #ff9d00,
+        0 0 25px #ff6500;
+
+    animation: flame 0.6s infinite alternate;
 }
 
-@keyframes flicker {
-    0% { transform: translateX(-50%) scale(1); }
-    50% { transform: translateX(-50%) scale(1.3); }
-    100% { transform: translateX(-50%) scale(1); }
+@keyframes flame {
+    from {
+        transform: translateX(-50%) scale(1);
+    }
+
+    to {
+        transform: translateX(-50%) scale(1.2);
+    }
 }
 
-/* Card */
+/* ---------- SCREEN 4 ---------- */
+
+#screen4 {
+    background:
+        radial-gradient(circle at top, #3c1053, #120018 70%);
+}
+
 .card {
-    background: rgba(255,255,255,0.15);
-    padding: 25px;
-    border-radius: 18px;
-    max-width: 320px;
-    box-shadow: 0 0 30px hotpink;
+    width: min(600px, 92%);
+
+    padding: 35px 28px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.09);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 45px rgba(255, 80, 210, 0.25);
 }
 
 .card h2 {
-    margin-bottom: 10px;
+    font-size: clamp(30px, 7vw, 48px);
+    margin-bottom: 25px;
+
+    color: #ff9be9;
 }
 
-/* Mobile Adjustments */
+.card p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #f8eafa;
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 19px;
+    color: #ffb8ee;
+    font-weight: 600;
+}
+
+/* ---------- CONFETTI ---------- */
+
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 15px;
+
+    top: -20px;
+
+    animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+}
+
+/* ---------- MOBILE ---------- */
+
 @media (max-width: 600px) {
-    h1 { font-size: 24px; }
-    .btn { font-size: 14px; }
+
+    h1 {
+        line-height: 1.2;
+    }
+
+    .subtitle {
+        line-height: 1.6;
+    }
+
+    .btn {
+        font-size: 15px;
+        padding: 13px 25px;
+    }
+
+    .cake {
+        transform: scale(0.85);
+    }
+
+    .card {
+        padding: 28px 20px;
+    }
+
+    .card p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🎵 Background Music -->
-<audio id="bgMusic" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
-</audio>
+<!-- Floating Hearts -->
+<div class="heart" style="left:8%; animation-delay:0s;">♥</div>
+<div class="heart" style="left:22%; animation-delay:2s;">♥</div>
+<div class="heart" style="left:40%; animation-delay:4s;">♥</div>
+<div class="heart" style="left:65%; animation-delay:1s;">♥</div>
+<div class="heart" style="left:82%; animation-delay:3s;">♥</div>
 
-<!-- Screen 1 -->
-<div class="screen active" id="screen1">
-    <h1>🎆 Happy Birthday Respected Teacher 🎆</h1>
-    <p>You light our path with knowledge 🌟</p>
-    <button class="btn" onclick="startCelebration()">Celebrate 🎉</button>
-    <div class="firework" style="top:20%;left:30%"></div>
-    <div class="firework" style="top:50%;left:70%"></div>
-</div>
 
-<!-- Screen 2 -->
-<div class="screen" id="screen2" style="background:linear-gradient(120deg,#00f2fe,#4facfe)">
-    <h1>🎁 A Small Surprise for You 🎁</h1>
-    <button class="btn" onclick="nextScreen(3)">See Cake 🎂</button>
-</div>
+<!-- ================= SCREEN 1 ================= -->
 
-<!-- Screen 3 -->
-<div class="screen" id="screen3">
-    <h1>✨ Magical Cake Time ✨</h1>
-    <div class="cake">
-        <div class="candle"><div class="flame"></div></div>
-        <div class="layer"></div>
-        <div class="layer"></div>
-    </div>
-    <button class="btn" onclick="nextScreen(4)">Birthday Message 💌</button>
-</div>
+<section class="screen active" id="screen1">
 
-<!-- Screen 4 -->
-<div class="screen" id="screen4">
-    <div class="card">
-        <h2>🌸 Happy Birthday 🌸</h2>
-        <p>
-            Dear Teacher,<br><br>
-            Thank you for guiding us with patience,  
-            wisdom and kindness 🙏  
-            May your life be filled with  
-            good health, happiness and success 🌟
+    <h1>
+        Happy Birthday
+        <span class="name">Ishu</span>
+    </h1>
+
+    <p class="subtitle">
+        Today is all about celebrating you ✨
+    </p>
+
+    <button class="btn" onclick="startCelebration()">
+        Start the Celebration 🎉
+    </button>
+
+</section>
+
+
+<!-- ================= SCREEN 2 ================= -->
+
+<section class="screen" id="screen2">
+
+    <div class="surprise">
+
+        <div class="surprise-icon">
+            🎁
+        </div>
+
+        <h1 style="font-size:clamp(28px,6vw,45px);">
+            A Small Surprise
+        </h1>
+
+        <p class="subtitle">
+            Something special is waiting for you, Ishu.
         </p>
-        <h3 style="margin-top:15px;">With Respect 💐</h3>
+
+        <button class="btn" onclick="nextScreen(3)">
+            Open the Surprise ✨
+        </button>
+
     </div>
-</div>
+
+</section>
+
+
+<!-- ================= SCREEN 3 ================= -->
+
+<section class="screen" id="screen3">
+
+    <h1 style="font-size:clamp(28px,6vw,45px);">
+        Make a Wish, Ishu
+    </h1>
+
+    <p class="subtitle">
+        Your special cake is ready 🎂
+    </p>
+
+    <div class="cake">
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="layer one"></div>
+        <div class="layer two"></div>
+
+    </div>
+
+    <button class="btn" onclick="nextScreen(4)">
+        Your Birthday Message 💌
+    </button>
+
+</section>
+
+
+<!-- ================= SCREEN 4 ================= -->
+
+<section class="screen" id="screen4">
+
+    <div class="card">
+
+        <h2>
+            Happy Birthday, Ishu
+        </h2>
+
+        <p>
+
+            Dear Ishu,<br><br>
+
+            On your special day, I just want to wish you
+            a beautiful year filled with happiness,
+            wonderful memories, success and countless
+            reasons to smile.<br><br>
+
+            May every new day bring you closer to your
+            dreams and may you always have the courage
+            to follow your heart and believe in yourself.<br><br>
+
+            Keep smiling, keep shining and keep being
+            the amazing person you are.<br><br>
+
+            Wishing you a very Happy Birthday and
+            a wonderful year ahead! ✨
+
+        </p>
+
+        <div class="signature">
+            With lots of warm wishes 💐
+        </div>
+
+    </div>
+
+</section>
+
 
 <script>
-function nextScreen(num) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById('screen' + num).classList.add('active');
+
+/* ---------- SCREEN NAVIGATION ---------- */
+
+function nextScreen(number) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+    document
+        .getElementById("screen" + number)
+        .classList.add("active");
+
+    createConfetti();
 }
 
+
+/* ---------- START CELEBRATION ---------- */
+
 function startCelebration() {
-    document.getElementById("bgMusic").play();
+
     nextScreen(2);
+
+    createConfetti();
+
 }
+
+
+/* ---------- CONFETTI ---------- */
+
+function createConfetti() {
+
+    for (let i = 0; i < 35; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        confetti.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        confetti.style.background =
+            `hsl(${Math.random() * 360}, 90%, 65%)`;
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 7000);
+
+    }
+
+}
+
 </script>
 
 </body>
